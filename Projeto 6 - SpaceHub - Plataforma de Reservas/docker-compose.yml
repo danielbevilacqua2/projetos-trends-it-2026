@@ -1,0 +1,59 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: spacehub-backend
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      PORT: ${BACKEND_PORT:-3333}
+      JWT_SECRET: ${JWT_SECRET:-troque-por-um-segredo-forte-com-pelo-menos-32-caracteres}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-8h}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:8080}
+      DATABASE_PATH: /app/data/spacehub.sqlite
+      STORAGE_DRIVER: ${STORAGE_DRIVER:-local}
+      UPLOAD_DIR: /app/uploads
+      MAX_UPLOAD_BYTES: ${MAX_UPLOAD_BYTES:-2097152}
+    ports:
+      - "${BACKEND_PORT:-3333}:3333"
+    volumes:
+      - spacehub_db_data:/app/data
+      - spacehub_uploads:/app/uploads
+    networks:
+      - spacehub_net
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3333/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: ${VITE_API_URL:-}
+    container_name: spacehub-frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-8080}:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - spacehub_net
+
+volumes:
+  spacehub_db_data:
+    driver: local
+  spacehub_uploads:
+    driver: local
+
+networks:
+  spacehub_net:
+    driver: bridge

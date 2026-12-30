@@ -1,0 +1,27 @@
+# Dependências
+node_modules/
+
+# Builds e outputs
+dist/
+build/
+coverage/
+
+# Variáveis de ambiente (RI-004: nunca versionar .env real)
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env
+
+# Banco de dados local SQLite
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+backend/data/
+
+# Logs e arquivos temporários
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: spacehub-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm ci && npm run typecheck
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3333
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 8h
+      - key: CORS_ORIGIN
+        sync: false
+      - key: STORAGE_DRIVER
+        value: local
+      - key: DATABASE_PATH
+        value: /var/data/spacehub.sqlite
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
+    disk:
+      name: spacehub-data
+      mountPath: /var/data
+      sizeGB: 1

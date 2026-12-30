@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Environment variables (NEVER commit secrets)
+.env
+.env.local
+.env.*.local
+
+# Database & local uploads
+backend/data/
+backend/uploads/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+
+# Build outputs
+dist/
+build/
+coverage/
+.vite/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log
