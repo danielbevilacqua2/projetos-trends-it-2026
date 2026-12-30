@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <!-- Meta tag essencial para garantir que a responsividade funcione no celular -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daniel Bevilacqua | Portfólio Profissional de TI</title>
+    
+    <!-- Meta tags de SEO -->
+    <meta name="description" content="Portfólio profissional de Desenvolvimento de Software e Soluções de TI. Conheça meus projetos, arquitetura de sistemas e formas de contato.">
+    <meta name="keywords" content="Desenvolvedor, TI, Portfólio, HTML5, CSS3, Clean Code, Engenharia de Software">
+    
+    <!-- Vinculação correta do arquivo CSS externo -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- CABEÇALHO E NAVEGAÇÃO PRINCIPAL -->
+    <header class="site-header">
+        <nav class="navbar" aria-label="Navegação Principal">
+            <a href="#home" class="logo">Dev.Portfolio</a>
+            <ul class="nav-links">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#projetos">Projetos</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL DA PÁGINA -->
+    <main>
+
+        <!-- SEÇÃO 1: APRESENTAÇÃO INICIAL (HERO) -->
+        <section id="home" class="hero-section">
+            <span class="hero-badge">Residência de TI • Trends IT</span>
+            <h1>Construindo soluções tecnológicas organizadas e eficientes.</h1>
+            <p class="hero-subtitle">
+                Desenvolvimento de sistemas modulares, automação de processos e interfaces web responsivas com foco em código limpo e entrega de valor.
+            </p>
+            <div class="hero-actions">
+                <a href="#projetos" class="btn btn-primary">Ver Meus Projetos</a>
+                <a href="#contato" class="btn btn-outline">Entrar em Contato</a>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 2: SOBRE MIM (BIOGRAFIA + FOTO COM ALT + REDES SOCIAIS) -->
+        <section id="sobre" class="section-container">
+            <h2 class="section-title">Sobre Mim</h2>
+            <div class="about-grid">
+                <!-- Figura semântica com texto alternativo obrigatório para acessibilidade -->
+                <figure class="profile-figure">
+                    <img src="https://via.placeholder.com/300x300/1e293b/38bdf8?text=Sua+Foto" 
+                         alt="Foto de perfil profissional de Daniel Bevilacqua sorrindo com fundo neutro" 
+                         class="profile-img">
+                </figure>
+
+                <div class="about-text">
+                    <p>
+                        Atualmente participo do programa intensivo de Residência em TI (Trends IT), focado na construção prática de aplicações reais e resolução de problemas de negócio através da tecnologia.
+                    </p>
+                    <p>
+                        Uno visão analítica de processos e negócios com práticas modernas de engenharia de software. Utilizo metodologias ágeis como <strong>Scrum</strong> para organizar entregas e aplico princípios de <strong>Clean Code</strong> e padrões de arquitetura (como MVC) para criar sistemas fáceis de manter.
+                    </p>
+                    
+                    <!-- Integração Social Obrigatória -->
+                    <div class="social-links" aria-label="Redes Sociais Profissionais">
+                        <a href="https://github.com/seu-usuario" target="_blank" rel="noopener noreferrer" class="social-btn">
+                            GitHub ↗
+                        </a>
+                        <a href="https://linkedin.com/in/seu-usuario" target="_blank" rel="noopener noreferrer" class="social-btn">
+                            LinkedIn ↗
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 3: VITRINE DE PROJETOS (USO DE <ARTICLE> PARA EVITAR "DIVITE") -->
+        <section id="projetos" class="section-container">
+            <h2 class="section-title">Projetos em Destaque</h2>
+            <div class="projects-grid">
+                
+                <!-- Card de Projeto 1 -->
+                <article class="project-card">
+                    <header>
+                        <h3>Meu Portfólio Profissional Interativo</h3>
+                        <p>Website estático responsivo desenvolvido do zero com foco em arquitetura semântica HTML5, acessibilidade web e estilização manual em CSS3.</p>
+                    </header>
+                    <footer>
+                        <ul class="tech-tags" aria-label="Tecnologias utilizadas">
+                            <li>HTML5 Semântico</li>
+                            <li>CSS3</li>
+                            <li>Mobile-First</li>
+                        </ul>
+                        <a href="https://github.com/seu-usuario/portfolio" target="_blank" rel="noopener noreferrer" class="project-link">
+                            Acessar Repositório →
+                        </a>
+                    </footer>
+                </article>
+
+                <!-- Card de Projeto 2 -->
+                <article class="project-card">
+                    <header>
+                        <h3>Sistema Computacional Integrado</h3>
+                        <p>Aplicação estruturada em camadas simulando regras de negócio, modelagem de dados e separação de responsabilidades sob o padrão MVC.</p>
+                    </header>
+                    <footer>
+                        <ul class="tech-tags" aria-label="Tecnologias utilizadas">
+                            <li>Java</li>
+                            <li>Padrão MVC</li>
+                            <li>Clean Code</li>
+                        </ul>
+                        <a href="https://github.com/seu-usuario/sistema-mvc" target="_blank" rel="noopener noreferrer" class="project-link">
+                            Ver Documentação →
+                        </a>
+                    </footer>
+                </article>
+
+                <!-- Card de Projeto 3 -->
+                <article class="project-card">
+                    <header>
+                        <h3>Modelagem e Arquitetura UML</h3>
+                        <p>Mapeamento de processos técnicos, diagramas de casos de uso e arquitetura de classes versionados com fluxo estruturado em Git.</p>
+                    </header>
+                    <footer>
+                        <ul class="tech-tags" aria-label="Tecnologias utilizadas">
+                            <li>Git & GitHub</li>
+                            <li>UML</li>
+                            <li>Draw.io</li>
+                        </ul>
+                        <a href="https://github.com/seu-usuario/arquitetura-uml" target="_blank" rel="noopener noreferrer" class="project-link">
+                            Explorar Diagramas →
+                        </a>
+                    </footer>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- SEÇÃO 4: CANAL DE CONTATO (OBRIGATÓRIO PELAS REGRAS) -->
+        <section id="contato" class="section-container">
+            <h2 class="section-title">Canal de Contato</h2>
+            <div class="contact-box">
+                <p>Tem interesse em conversar sobre oportunidades, projetos de tecnologia ou trocar ideias sobre desenvolvimento? Envie uma mensagem direta ou preencha o formulário abaixo:</p>
+                
+                <!-- Formulário simples HTML5 sem dependência de back-end complexo -->
+                <form action="mailto:seuemail@exemplo.com" method="post" enctype="text/plain" class="contact-form">
+                    <div class="form-group">
+                        <label for="nome">Seu Nome</label>
+                        <input type="text" id="nome" name="nome" placeholder="Digite seu nome completo" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Seu E-mail</label>
+                        <input type="email" id="email" name="email" placeholder="seuemail@dominio.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mensagem">Mensagem</label>
+                        <textarea id="mensagem" name="mensagem" rows="4" placeholder="Como posso ajudar no seu projeto?" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Enviar Mensagem por E-mail</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ SEMÂNTICO -->
+    <footer class="site-footer">
+        <p>© 2026 Daniel Bevilacqua. Desenvolvido com HTML5 e CSS3 puro para a trilha Trends IT - Fase 1.</p>
+    </footer>
+
+</body>
+</html>
+

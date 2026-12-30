@@ -1,0 +1,8 @@
+node_modules/
+dist/
+coverage/
+backend/data/*.sqlite
+backend/data/*.sqlite-wal
+backend/data/*.sqlite-shm
+.env
+*.log

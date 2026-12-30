@@ -1,0 +1,388 @@
+/* ==========================================================================
+   1. VARIÁVEIS E CONFIGURAÇÕES GERAIS (RESET)
+   ========================================================================== */
+:root {
+    /* Paleta de cores com alto contraste para garantir Acessibilidade */
+    --bg-main: #0f172a;       /* Azul escuro profundo para o fundo */
+    --bg-card: #1e293b;       /* Azul acinzentado para destacar blocos */
+    --accent: #38bdf8;        /* Azul claro vibrante para botões e detalhes */
+    --accent-hover: #0284c7;  /* Tom mais escuro para efeito de clique */
+    --text-primary: #f8fafc;  /* Branco suave para leitura principal */
+    --text-secondary: #cbd5e1;/* Cinza claro com ótimo contraste */
+    --border-color: #334155;  /* Cor de borda sutil */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Garante que padding não aumente a largura dos elementos */
+}
+
+html {
+    scroll-behavior: smooth; /* Faz o menu deslizar suavemente até as seções */
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+/* ==========================================================================
+   2. CABEÇALHO E MENU DE NAVEGAÇÃO (MOBILE-FIRST)
+   ========================================================================== */
+.site-header {
+    background-color: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(8px);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.navbar {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    display: flex;
+    flex-direction: column; /* No celular, logo fica em cima e links embaixo */
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.logo {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 0.95rem;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+    transition: color 0.2s ease;
+}
+
+/* ==========================================================================
+   3. ESTRUTURA PADRÃO DAS SEÇÕES E BOTÕES
+   ========================================================================== */
+.section-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 5rem 1.5rem 3rem 1.5rem;
+}
+
+.section-title {
+    font-size: 1.8rem;
+    margin-bottom: 2.5rem;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 60%;
+    height: 4px;
+    background-color: var(--accent);
+    border-radius: 2px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+}
+
+.btn-primary {
+    background-color: var(--accent);
+    color: var(--bg-main);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-hover);
+    color: var(--text-primary);
+}
+
+.btn-outline {
+    border-color: var(--accent);
+    color: var(--accent);
+    background-color: transparent;
+}
+
+.btn-outline:hover {
+    background-color: rgba(56, 189, 248, 0.1);
+}
+
+/* ==========================================================================
+   4. SEÇÃO HERO (INÍCIO)
+   ========================================================================== */
+.hero-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    min-height: 85vh;
+    padding: 9rem 1.5rem 4rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hero-badge {
+    background-color: rgba(56, 189, 248, 0.12);
+    color: var(--accent);
+    padding: 0.4rem 0.9rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    width: max-content;
+    margin-bottom: 1.25rem;
+}
+
+.hero-section h1 {
+    font-size: 2.2rem;
+    line-height: 1.2;
+    margin-bottom: 1.25rem;
+    max-width: 800px;
+}
+
+.hero-subtitle {
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    max-width: 620px;
+    margin-bottom: 2rem;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+/* ==========================================================================
+   5. SEÇÃO SOBRE MIM E REDES SOCIAIS
+   ========================================================================== */
+.about-grid {
+    display: flex;
+    flex-direction: column; /* Em telas pequenas, foto fica acima do texto */
+    align-items: center;
+    gap: 2rem;
+    background-color: var(--bg-card);
+    padding: 2rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.profile-img {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--accent);
+}
+
+.about-text p {
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+}
+
+.social-links {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.social-btn {
+    background-color: rgba(255, 255, 255, 0.06);
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--accent);
+    border: 1px solid var(--border-color);
+}
+
+.social-btn:hover {
+    border-color: var(--accent);
+}
+
+/* ==========================================================================
+   6. VITRINE DE PROJETOS (GRID RESPONSIVO)
+   ========================================================================== */
+.projects-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* 1 coluna no celular */
+    gap: 1.5rem;
+}
+
+.project-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+}
+
+.project-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+}
+
+.project-card p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+}
+
+.tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.tech-tags li {
+    background-color: rgba(56, 189, 248, 0.1);
+    color: var(--accent);
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.project-link {
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: inline-block;
+}
+
+.project-link:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   7. SEÇÃO DE CONTATO E FORMULÁRIO
+   ========================================================================== */
+.contact-box {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 2rem;
+}
+
+.contact-box p {
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 0.75rem;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+/* ==========================================================================
+   8. RODAPÉ
+   ========================================================================== */
+.site-footer {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    margin-top: 3rem;
+}
+
+/* ==========================================================================
+   9. MEDIA QUERIES (ADAPTAÇÃO PARA TABLET E DESKTOP)
+   ========================================================================== */
+@media (min-width: 768px) {
+    .navbar {
+        flex-direction: row; /* Menu fica lado a lado em telas maiores */
+        justify-content: space-between;
+    }
+
+    .hero-section {
+        padding-top: 7rem;
+    }
+
+    .hero-section h1 {
+        font-size: 3.2rem;
+    }
+
+    .about-grid {
+        flex-direction: row; /* Foto à esquerda e texto à direita */
+        text-align: left;
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 colunas no tablet */
+    }
+}
+
+@media (min-width: 1024px) {
+    .projects-grid {
+        grid-template-columns: repeat(3, 1fr); /* 3 colunas no desktop */
+    }
+}
+
