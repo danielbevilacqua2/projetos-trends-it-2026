@@ -1,0 +1,425 @@
+/* ==========================================================================
+   BioLink Pro — Folha de Estilo Externa (Mobile First + Flexbox + Zero Frameworks)
+   Identidade Visual: Deep Slate & Emerald/Cyan (Contraste WCAG AA+)
+   ========================================================================== */
+
+:root {
+  /* Paleta de superfícies */
+  --bg-page: #070d17;
+  --bg-card: rgba(15, 23, 42, 0.88);
+  --bg-btn: #162235;
+  --bg-btn-hover: #1d2f49;
+  --bg-btn-featured: linear-gradient(135deg, rgba(45, 212, 191, 0.18), rgba(56, 189, 248, 0.14));
+  --bg-icon: rgba(45, 212, 191, 0.12);
+
+  /* Paleta de destaque e texto (WCAG AA+ verificado) */
+  --accent-primary: #2dd4bf;
+  --accent-secondary: #38bdf8;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  /* Bordas e sombras */
+  --border-card: rgba(148, 163, 184, 0.2);
+  --border-btn: rgba(148, 163, 184, 0.28);
+  --border-btn-hover: rgba(45, 212, 191, 0.72);
+  --shadow-card: 0 24px 60px rgba(2, 6, 23, 0.65);
+  --shadow-btn: 0 6px 18px rgba(2, 6, 23, 0.42), inset 0 1px 0 rgba(248, 250, 252, 0.06);
+  --shadow-btn-hover: 0 12px 26px rgba(45, 212, 191, 0.16), inset 0 1px 0 rgba(248, 250, 252, 0.12);
+
+  /* Tipografia */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Raios e transições */
+  --radius-card: 24px;
+  --radius-btn: 16px;
+  --radius-pill: 9999px;
+  --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   1. Reset Base e Proteção contra Scroll Horizontal (RI-005)
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 100%;
+  overflow-x: clip;
+}
+
+body {
+  min-height: 100dvh;
+  width: 100%;
+  overflow-x: clip;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem 0.875rem;
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  line-height: 1.5;
+  background-color: var(--bg-page);
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(45, 212, 191, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 85% 85%, rgba(56, 189, 248, 0.12) 0%, transparent 48%);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Link de acessibilidade para navegação por teclado */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.625rem 1rem;
+  border-radius: 10px;
+  background-color: var(--accent-primary);
+  color: #042f2e;
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+  outline: 3px solid var(--text-primary);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   2. Cartão Principal (Centralizado via Flexbox)
+   ========================================================================== */
+.card {
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  padding: 1.75rem 1.25rem 1.5rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(12px);
+}
+
+/* ==========================================================================
+   3. Cabeçalho de Perfil (RF-001)
+   ========================================================================== */
+.profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.625rem;
+}
+
+.profile__avatar-ring {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  box-shadow: 0 10px 28px rgba(45, 212, 191, 0.24);
+  margin-bottom: 0.25rem;
+}
+
+.profile__avatar {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--bg-page);
+  background-color: #0f172a;
+}
+
+.profile__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(45, 212, 191, 0.12);
+  border: 1px solid rgba(45, 212, 191, 0.32);
+  color: var(--accent-primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.profile__badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--accent-primary);
+  box-shadow: 0 0 8px var(--accent-primary);
+}
+
+.profile__name {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.profile__role {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent-secondary);
+}
+
+.profile__bio {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  max-width: 38ch;
+  margin-top: 0.125rem;
+}
+
+/* ==========================================================================
+   4. Lista de Botões Interativos (RF-002 + RI-005)
+   ========================================================================== */
+.links-section {
+  width: 100%;
+}
+
+.links-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  width: 100%;
+}
+
+.links-list__item {
+  width: 100%;
+}
+
+.link-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  width: 100%;
+  min-height: 60px;
+  padding: 0.85rem 1rem;
+  background-color: var(--bg-btn);
+  border: 1px solid var(--border-btn);
+  border-radius: var(--radius-btn);
+  box-shadow: var(--shadow-btn);
+  cursor: pointer;
+  transition:
+    transform var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.link-btn--featured {
+  background-image: var(--bg-btn-featured);
+  border-color: rgba(45, 212, 191, 0.45);
+}
+
+.link-btn__icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background-color: var(--bg-icon);
+  color: var(--accent-primary);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.link-btn__content {
+  flex: 1;
+  min-width: 0; /* Impede estouro horizontal em telas 320px */
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.link-btn__title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.link-btn__subtitle {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.link-btn__arrow {
+  flex-shrink: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+/* Estados de interação (desktop hover, teclado focus-visible, toque active) */
+.link-btn:hover {
+  background-color: var(--bg-btn-hover);
+  border-color: var(--border-btn-hover);
+  box-shadow: var(--shadow-btn-hover);
+  transform: translateY(-2px);
+}
+
+.link-btn:hover .link-btn__icon {
+  background-color: rgba(45, 212, 191, 0.22);
+  color: #5eead4;
+}
+
+.link-btn:hover .link-btn__arrow {
+  color: var(--accent-primary);
+  transform: translate(2px, -2px);
+}
+
+.link-btn:focus-visible {
+  outline: 3px solid var(--accent-primary);
+  outline-offset: 3px;
+  border-color: var(--accent-primary);
+}
+
+.link-btn:active {
+  transform: translateY(0) scale(0.99);
+  box-shadow: 0 3px 10px rgba(2, 6, 23, 0.5);
+}
+
+/* ==========================================================================
+   5. Rodapé e Ícones de Contato Rápido (RF-003)
+   ========================================================================== */
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-card);
+  text-align: center;
+}
+
+.quick-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.quick-contacts__link {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--bg-btn);
+  border: 1px solid var(--border-btn);
+  color: var(--text-secondary);
+  box-shadow: 0 4px 12px rgba(2, 6, 23, 0.35);
+  transition:
+    transform var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.quick-contacts__link:hover {
+  color: var(--accent-primary);
+  border-color: var(--border-btn-hover);
+  background-color: var(--bg-btn-hover);
+  transform: translateY(-2px);
+}
+
+.quick-contacts__link:focus-visible {
+  outline: 3px solid var(--accent-primary);
+  outline-offset: 3px;
+  color: var(--accent-primary);
+}
+
+.quick-contacts__link:active {
+  transform: translateY(0) scale(0.96);
+}
+
+.footer__signature {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   6. Media Queries — Aprimoramento Progressivo (Mobile First)
+   ========================================================================== */
+@media (min-width: 480px) {
+  body {
+    padding: 2rem 1.25rem;
+  }
+
+  .card {
+    padding: 2.25rem 1.75rem 1.75rem;
+    gap: 2rem;
+  }
+
+  .profile__avatar {
+    width: 112px;
+    height: 112px;
+  }
+
+  .profile__name {
+    font-size: 1.75rem;
+  }
+
+  .link-btn {
+    padding: 0.95rem 1.15rem;
+  }
+}
+
+@media (min-width: 768px) {
+  body {
+    padding: 3rem 1.5rem;
+  }
+
+  .card {
+    max-width: 480px;
+    padding: 2.5rem 2rem 2rem;
+  }
+}
+
+/* Respeito à preferência de movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
